@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chord Transposer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Chord Transposer</h1>
+    <p class="subtitle">코드 고르고 → 키 내리고/올리고 → 결과 보기</p>
+  </header>
+
+  <main class="app">
+    <section class="pane">
+      <div class="block">
+        <div class="block-label">
+          <span>코드 선택</span>
+          <button type="button" class="btn btn-ghost btn-small" id="clear-selection">전체 해제</button>
+        </div>
+
+        <div class="chord-group">
+          <div class="chord-group-label">메이저</div>
+          <div class="chord-grid" id="chord-grid-major"></div>
+        </div>
+
+        <div class="chord-group">
+          <div class="chord-group-label">마이너</div>
+          <div class="chord-grid" id="chord-grid-minor"></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">
+          <span>키 조정 & 결과</span>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn key-btn" id="key-down" title="반음 내리기 (▼)">▼</button>
+          <div class="offset-display" id="offset-display">+0</div>
+          <button type="button" class="btn key-btn" id="key-up" title="반음 올리기 (▲)">▲</button>
+          <button type="button" class="btn btn-ghost btn-small" id="reset-offset">리셋</button>
+          <div class="controls-spacer"></div>
+          <div class="flats-toggle">
+            <span class="flats-toggle-label">표기:</span>
+            <button type="button" class="btn btn-small toggle-btn" id="toggle-flats">
+              <span data-mode="sharp">♯</span><span data-mode="flat">♭</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="result-wrap">
+          <div class="result-empty" id="result-empty">코드를 선택하세요.</div>
+          <table class="result-table is-hidden" id="result-table">
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="add-favorite" disabled>⭐ 즐겨찾기 추가</button>
+          <button type="button" class="btn" id="copy-result" disabled>📋 결과 복사</button>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-header">
+          <h2>⭐ 즐겨찾기</h2>
+        </div>
+        <ul class="entry-list" id="favorites-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
